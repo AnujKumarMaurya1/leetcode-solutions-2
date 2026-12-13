@@ -1,0 +1,38 @@
+class Solution:
+    def addToArrayForm(self, num: List[int], k: int) -> List[int]:
+        num.reverse()
+        i = 0
+        a = False
+        while k != 0 and i < len(num):
+            z = k % 10
+            num[i] += z
+            if a:
+                num[i] += 1
+                a = False
+            if num[i] >= 10:
+                num[i] = num[i] % 10
+                a = True
+            k //= 10
+            i += 1
+        while i < len(num) and a:
+            num[i] += 1
+            if num[i] >= 10:
+                num[i] = num[i] % 10
+            else:
+                a = False
+            i += 1
+        while k != 0:
+            if a:
+                x = k % 10 + 1
+                if x >= 10:
+                    x = x % 10
+                else:
+                    a = False
+                num.append(x)
+            else:
+                num.append(k % 10)
+            k //= 10
+        if a:
+            num.append(1)
+        num.reverse()
+        return num
